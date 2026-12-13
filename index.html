@@ -51,7 +51,7 @@
     text-decoration: none;
     letter-spacing: -0.02em;
   }
-  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links { display: flex; gap: 1.6rem; list-style: none; flex-wrap: wrap; }
   .nav-links a {
     font-size: 0.95rem;
     color: var(--text-muted);
@@ -219,6 +219,18 @@
     background: var(--accent-sage);
   }
 
+  .hex-wrapper:nth-child(3) .hex-item {
+    background: var(--accent-amber);
+  }
+
+  .hex-wrapper:nth-child(4) .hex-item {
+    background: var(--accent-terra);
+  }
+
+  .hex-wrapper:nth-child(5) .hex-item {
+    background: var(--accent-sage);
+  }
+
   .hex-inner {
     position: absolute;
     inset: 4px;
@@ -241,8 +253,29 @@
     border: 2px solid var(--accent-amber);
   }
 
+  /* Clean PDF Mini-Thumbnail inside Hexagon Circle */
+  .hex-pdf-thumb {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-bottom: 0.8rem;
+    border: 2px solid var(--accent-amber);
+    position: relative;
+    background: #FFFFFF;
+    flex-shrink: 0;
+  }
+  .hex-pdf-thumb iframe {
+    width: 280px;
+    height: 360px;
+    border: none;
+    transform: scale(0.25);
+    transform-origin: top left;
+    pointer-events: none;
+  }
+
   .hex-title {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     font-weight: 800;
     color: var(--text-dark);
   }
@@ -289,6 +322,26 @@
     object-fit: cover;
     border-radius: 10px;
     margin-bottom: 1rem;
+  }
+
+  /* Clean PDF Preview inside Hover Card */
+  .hex-details-pdf {
+    width: 100%;
+    height: 140px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+    border: 1.5px solid var(--border-subtle);
+    position: relative;
+    background: #FFFFFF;
+  }
+  .hex-details-pdf iframe {
+    width: 200%;
+    height: 360px;
+    border: none;
+    transform: scale(0.5);
+    transform-origin: top left;
+    pointer-events: none;
   }
 
   .tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.8rem; }
@@ -367,9 +420,13 @@
 <div class="container">
   <!-- NAV -->
   <nav>
-    <a href="#" class="nav-brand">ADHIRIT PANDA</a>
+    <a href="index.html" class="nav-brand">ADHIRIT PANDA</a>
     <ul class="nav-links">
       <li><a href="#projects">Projects</a></li>
+      <li><a href="aeris.html">AERIS</a></li>
+      <li><a href="robotics-proposal.html">Robotics Initiative</a></li>
+      <li><a href="robotics-season-plan.html">Season Plan</a></li>
+      <li><a href="debate.html">Speech &amp; Debate</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -380,7 +437,7 @@
     <div class="hero-eyebrow">Systems &amp; Mechanical Engineering</div>
     <h1 class="hero-title">Building practical solutions for <em>real-world</em> challenges.</h1>
     <p class="hero-bio">
-      High school engineer directing disaster-response hardware development, hands-on timber joinery, and structural mechanics.
+      High school engineer directing disaster-response hardware development, hands-on timber joinery, and public policy advocacy.
     </p>
 
     <div class="btn-group">
@@ -391,7 +448,7 @@
     <!-- STATS / NUMBERS HIGHLIGHT BAR -->
     <div class="stats-grid">
       <div class="stat-card">
-        <div class="stat-number">1</div>
+        <div class="stat-number">14</div>
         <div class="stat-label">Engineers Directed</div>
       </div>
       <div class="stat-card">
@@ -399,7 +456,7 @@
         <div class="stat-label">Robotics Hours</div>
       </div>
       <div class="stat-card">
-        <div class="stat-number">0</div>
+        <div class="stat-number">2</div>
         <div class="stat-label">National Grants</div>
       </div>
     </div>
@@ -407,7 +464,7 @@
 
   <!-- INTERACTIVE HEXAGON PROJECTS -->
   <section id="projects">
-    <div class="section-label">What I've Been Up  To</div>
+    <div class="section-label">What I've Been Up To</div>
     
     <div class="hex-container">
       
@@ -429,7 +486,7 @@
             <span class="tag">Samsung Solve</span>
             <span class="tag">Active Prototyping</span>
           </div>
-          <a href="https://mfrpsglobalinitiat.wixsite.com/aeris" target="_blank" class="btn-link">WaveGrid Project Site ↗</a>
+          <a href="aeris.html" class="btn-link">View AERIS Case Study ↗</a>
         </div>
       </div>
 
@@ -454,29 +511,79 @@
         </div>
       </div>
 
-        <!-- Speech and Debate Info Pag HEXAGON -->
+      <!-- SPEECH & DEBATE HEXAGON -->
       <div class="hex-wrapper">
         <div class="hex-item">
           <div class="hex-inner">
-            <img src="i/unnamed (1).jpg" alt="AERIS Raft">
-            <div class="hex-title">Speech and Debate Info Page</div>
+            <img src="debate pics/image.png" alt="Speech & Debate">
+            <div class="hex-title">Speech &amp; Debate</div>
+            <div class="hex-hint">Hover for details ✦</div>
+          </div>
+        </div>
+        <div class="hex-details" style="border-color: var(--accent-amber);">
+          <img class="hex-details-img" src="debate pics/image.png" alt="Speech & Debate Preview">
+          <h3 style="font-size: 1.3rem; margin-bottom: 0.4rem;">Speech &amp; Debate</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted);">Competitive congressional debate, extemporaneous speaking, and policy research on technology and economics.</p>
+          <div class="tags">
+            <span class="tag">NSDA Qualifier</span>
+            <span class="tag">Congress</span>
+            <span class="tag">Public Speaking</span>
+          </div>
+          <a href="debate.html" class="btn-link">View Debate Portfolio ↗</a>
+        </div>
+      </div>
+
+      <!-- ROBOTICS INITIATIVE HEXAGON -->
+      <div class="hex-wrapper">
+        <div class="hex-item">
+          <div class="hex-inner">
+            <div class="hex-pdf-thumb">
+              <iframe src="robotics-proposal.pdf#toolbar=0&navpanes=0&scrollbar=0&view=FitH" title="Robotics Proposal Thumbnail"></iframe>
+            </div>
+            <div class="hex-title">Robotics Initiative</div>
             <div class="hex-hint">Hover for details ✦</div>
           </div>
         </div>
         <div class="hex-details">
-          <img class="hex-details-img" src="" alt="S&D Website Preview">
-          <h3 style="font-size: 1.3rem; margin-bottom: 0.4rem;">Speech and Debate Info Page</h3>
-          <p style="font-size: 0.88rem; color: var(--text-muted);">A Club Homepage for the Fort Mill High School Speech and Debate Team for more outreach and accesibilty to most of the needed information for new and old members.</p>
-          <div class="tags">
-            <span class="tag">Product & UI Design</span>
-            <span class="tag">Front-End Integration & Deployment</span>
-            <span class="tag">Prompt Engineering & AI Systems Architecture</span>
+          <div class="hex-details-pdf">
+            <iframe src="robotics-proposal.pdf#toolbar=0&navpanes=0&scrollbar=0&view=FitH" title="Robotics Proposal Preview"></iframe>
           </div>
-          <a href="https://fmhs-speech-and-debate.github.io/SpeechandDebateFMHS/" target="_blank" class="btn-link">S&D Info Site↗</a>
+          <h3 style="font-size: 1.3rem; margin-bottom: 0.4rem;">Robotics Initiative Proposal</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted);">Two-phase operational plan for robotics shop cleanup, spatial zoning, and build-season readiness.</p>
+          <div class="tags">
+            <span class="tag">Operations</span>
+            <span class="tag">Workspace Zoning</span>
+            <span class="tag">Proposal</span>
+          </div>
+          <a href="robotics-proposal.html" class="btn-link">View Proposal Showcase ↗</a>
         </div>
       </div>
-      </div>
 
+      <!-- ROBOTICS SEASON PLAN HEXAGON -->
+      <div class="hex-wrapper">
+        <div class="hex-item">
+          <div class="hex-inner">
+            <div class="hex-pdf-thumb">
+              <iframe src="robotics-season-plan.pdf#toolbar=0&navpanes=0&scrollbar=0&view=FitH" title="Robotics Season Plan Thumbnail"></iframe>
+            </div>
+            <div class="hex-title">Season Plan</div>
+            <div class="hex-hint">Hover for details ✦</div>
+          </div>
+        </div>
+        <div class="hex-details" style="border-color: var(--accent-sage);">
+          <div class="hex-details-pdf">
+            <iframe src="robotics-season-plan.pdf#toolbar=0&navpanes=0&scrollbar=0&view=FitH" title="Robotics Season Plan Preview"></iframe>
+          </div>
+          <h3 style="font-size: 1.3rem; margin-bottom: 0.4rem;">Robotics Season Plan</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted);">Complete FRC 2027 team organization, Alpha-to-Beta prototyping stages, and competition roadmap.</p>
+          <div class="tags">
+            <span class="tag">FRC 2027</span>
+            <span class="tag">Season Roadmap</span>
+            <span class="tag">Systems Engineering</span>
+          </div>
+          <a href="robotics-season-plan.html" class="btn-link">View Season Plan ↗</a>
+        </div>
+      </div>
 
     </div>
   </section>

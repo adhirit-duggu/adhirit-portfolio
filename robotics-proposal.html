@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robotics Initiative Proposal — Adhirit Panda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg-main:       #FAF8F5; /* Warm sunny cream */
+    --bg-card:       #FFFFFF;
+    --text-dark:     #1E2522; /* Deep warm slate */
+    --text-muted:    #58635F;
+    --accent-terra:  #D96B43; /* Vibrant terracotta */
+    --accent-sage:   #2E7D62; /* Vibrant forest sage */
+    --accent-amber:  #E8A838; /* Warm gold/amber */
+    --border-subtle: rgba(30, 37, 34, 0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg-main);
+    color: var(--text-dark);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    line-height: 1.6;
+    padding: 0 1.5rem;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  /* Nav */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2.5rem 0;
+    border-bottom: 2px solid var(--border-subtle);
+  }
+  .nav-brand {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .nav-links { display: flex; gap: 1.6rem; list-style: none; flex-wrap: wrap; }
+  .nav-links a {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--accent-terra); }
+
+  /* Hero Section */
+  .project-hero {
+    padding: 4.5rem 0 2.5rem;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.85rem;
+    color: var(--accent-sage);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: rgba(46, 125, 98, 0.1);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+  }
+  .project-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.2rem;
+    color: var(--text-dark);
+  }
+  .project-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    max-width: 720px;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Tags */
+  .tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .tag {
+    font-size: 0.8rem;
+    padding: 0.35rem 0.8rem;
+    background: var(--bg-card);
+    color: var(--accent-sage);
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 20px;
+    font-weight: 700;
+  }
+
+  /* Content Sections */
+  section {
+    padding: 3.5rem 0;
+    border-top: 2px solid var(--border-subtle);
+  }
+  .section-label {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--accent-sage);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+  }
+  .section-body {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    max-width: 760px;
+  }
+  .section-body p { margin-bottom: 1rem; }
+
+  /* Two-Column Contributions Grid */
+  .contrib-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.2rem;
+  }
+  .contrib-card {
+    background: var(--bg-card);
+    border: 2px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 1.4rem;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .contrib-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent-terra);
+  }
+  .contrib-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 0.4rem;
+  }
+  .contrib-desc {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  /* Authorship & Attribution Callout */
+  .attribution-note {
+    margin-top: 1.5rem;
+    padding: 1rem 1.25rem;
+    background: rgba(46, 125, 98, 0.07);
+    border-left: 4px solid var(--accent-sage);
+    border-radius: 0 12px 12px 0;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+  }
+
+  /* Project Goals Timeline / Structured List */
+  .goals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+  .goal-card {
+    background: var(--bg-card);
+    border: 2px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 1.5rem;
+  }
+  .goal-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--accent-terra);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.4rem;
+  }
+  .goal-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 0.4rem;
+  }
+  .goal-desc {
+    font-size: 0.93rem;
+    color: var(--text-muted);
+  }
+
+  /* Embedded PDF Viewer Container */
+  .pdf-showcase {
+    background: var(--bg-card);
+    border: 2px solid var(--border-subtle);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    margin-top: 1rem;
+  }
+  .pdf-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1.1rem 1.5rem;
+    background: #FCFBFA;
+    border-bottom: 2px solid var(--border-subtle);
+  }
+  .pdf-doc-info {
+    display: flex;
+    flex-direction: column;
+  }
+  .pdf-doc-title {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--text-dark);
+  }
+  .pdf-doc-meta {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .pdf-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .pdf-frame-wrapper {
+    position: relative;
+    width: 100%;
+    height: 680px;
+    background: #EAE6DF;
+  }
+  .pdf-frame {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+  .pdf-mobile-fallback {
+    padding: 1rem 1.5rem;
+    background: #FCFBFA;
+    border-top: 1.5px solid var(--border-subtle);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .pdf-mobile-fallback a {
+    color: var(--accent-terra);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .pdf-mobile-fallback a:hover {
+    text-decoration: underline;
+  }
+
+  /* Buttons */
+  .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.75rem; }
+  .btn {
+    display: inline-block;
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 0.75rem 1.5rem;
+    text-decoration: none;
+    border-radius: 30px;
+    transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  .btn-sm {
+    font-size: 0.84rem;
+    padding: 0.55rem 1.15rem;
+  }
+  .btn-primary {
+    background: var(--accent-terra);
+    color: #FFFFFF;
+    box-shadow: 0 4px 15px rgba(217, 107, 67, 0.25);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(217, 107, 67, 0.35);
+  }
+  .btn-secondary {
+    background: var(--bg-card);
+    color: var(--text-dark);
+    border: 2px solid var(--border-subtle);
+  }
+  .btn-secondary:hover {
+    border-color: var(--accent-sage);
+    color: var(--accent-sage);
+    transform: translateY(-2px);
+  }
+
+  /* Footer */
+  footer {
+    padding: 2.5rem 0;
+    border-top: 2px solid var(--border-subtle);
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 700px) {
+    .pdf-frame-wrapper {
+      height: 460px;
+    }
+    .pdf-toolbar {
+      padding: 1rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-brand">ADHIRIT PANDA</a>
+    <ul class="nav-links">
+      <li><a href="index.html#projects">Projects</a></li>
+      <li><a href="aeris.html">AERIS</a></li>
+      <li><a href="robotics-proposal.html" class="active">Robotics Initiative</a></li>
+      <li><a href="robotics-season-plan.html">Season Plan</a></li>
+      <li><a href="debate.html">Speech &amp; Debate</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header class="project-hero">
+    <div class="hero-eyebrow">Operations &amp; Facility Planning</div>
+    <h1 class="project-title">Robotics Initiative Proposal</h1>
+    <p class="project-subtitle">
+      A two-phase operational proposal for a full robotics workspace cleanup, zoning overhaul, and storage renovation ahead of build season.
+    </p>
+
+    <div class="tags">
+      <span class="tag">Operations Planning</span>
+      <span class="tag">Workspace Zoning</span>
+      <span class="tag">Team Coordination</span>
+      <span class="tag">Build Season Readiness</span>
+    </div>
+  </header>
+
+  <!-- 1. PROJECT OVERVIEW -->
+  <section id="overview">
+    <div class="section-label">01 · Project Overview</div>
+    <div class="section-body">
+      <p>
+        As tools, hardware, and raw materials accumulate across a robotics shop, unstructured storage slows down fabrication and creates safety and workflow bottlenecks during build season. At the same time, an unorganized facility undermines professional presentation when visiting companies and sponsors tour the space.
+      </p>
+      <p>
+        To address these challenges proactively, I authored a two-day operational proposal scheduled for the two team meetings immediately preceding our final December meeting. By separating the initiative into two distinct phases—deep sorting on Day 1 and structured storage renovation on Day 2—the plan prevents teams from attempting cleanup and reorganization simultaneously.
+      </p>
+
+      <div class="btn-group">
+        <a href="#full-proposal" class="btn btn-primary">Read Full Proposal ↓</a>
+        <a href="index.html#projects" class="btn btn-secondary">← Back to Portfolio</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. MY CONTRIBUTIONS -->
+  <section id="contributions">
+    <div class="section-label">02 · My Contributions</div>
+    <div class="contrib-grid">
+      <div class="contrib-card">
+        <div class="contrib-title">Original Idea Development</div>
+        <div class="contrib-desc">
+          Identified recurring shop clutter, unallocated storage zones, and pre-build-season bottlenecks, initiating a structured facility renovation plan before hardware assembly begins.
+        </div>
+      </div>
+
+      <div class="contrib-card">
+        <div class="contrib-title">Strategic &amp; Phased Planning</div>
+        <div class="contrib-desc">
+          Designed a two-day execution framework dividing personnel across Pit, Machines, and Shop teams, complete with area-by-area inspection checklists, workforce headcount allocations, and time-boxed cupboard workflows.
+        </div>
+      </div>
+
+      <div class="contrib-card">
+        <div class="contrib-title">Governance &amp; Safety Protocols</div>
+        <div class="contrib-desc">
+          Established clear operational rules—including mandatory mentor sign-off before relocating or discarding items, safe power-down procedures for machinery like the polycarbonate CNC, and 30-minute lead check-ins to dynamically balance workloads.
+        </div>
+      </div>
+
+      <div class="contrib-card">
+        <div class="contrib-title">Proposal Authoring</div>
+        <div class="contrib-desc">
+          Authored the complete operational proposal, mapping storage relocation targets (such as re-zoning pit desk space, cupboards, and guardrail storage) and defining immediate next steps for team leadership.
+        </div>
+      </div>
+    </div>
+
+    <div class="attribution-note">
+      <strong>Authorship Note:</strong> All original concepts, facility assessments, operational workflows, and proposal content were developed by me. AI was used solely to assist with document restructuring and formatting, not to originate the proposal.
+    </div>
+  </section>
+
+  <!-- 3. PROJECT GOALS -->
+  <section id="goals">
+    <div class="section-label">03 · Project Goals</div>
+    <div class="goals-grid">
+      <div class="goal-card">
+        <div class="goal-badge">Goal 01 · Efficiency</div>
+        <div class="goal-title">Eliminate Build-Season Bottlenecks</div>
+        <div class="goal-desc">
+          Sort loose hardware, fasteners, and scrap materials into designated locations before build season so engineers do not lose critical fabrication time searching through mixed bins.
+        </div>
+      </div>
+
+      <div class="goal-card">
+        <div class="goal-badge">Goal 02 · Spatial Zoning</div>
+        <div class="goal-title">Maximize Functional Storage</div>
+        <div class="goal-desc">
+          Reclaim underutilized areas—such as under the pit desk, supply cupboards, and storage near the lathe—to create dedicated homes for mats, fuel, guardrails, and shop tools.
+        </div>
+      </div>
+
+      <div class="goal-card">
+        <div class="goal-badge">Goal 03 · Presentation</div>
+        <div class="goal-title">Prepare Facility for Company Visits</div>
+        <div class="goal-desc">
+          Establish clear visual structure and zoning throughout the building so the workspace reflects professional engineering standards when hosting visiting companies.
+        </div>
+      </div>
+
+      <div class="goal-card">
+        <div class="goal-badge">Goal 04 · Accountability</div>
+        <div class="goal-title">Enforce Safe, Supervised Execution</div>
+        <div class="goal-desc">
+          Ensure zero accidental loss of usable equipment by requiring mentor review on all discard piles and enforcing supervised power-down protocols during machine inspections.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. FULL PROPOSAL PDF VIEWER -->
+  <section id="full-proposal">
+    <div class="section-label">04 · Full Proposal</div>
+    <div class="section-body">
+      <p>Review the complete original proposal document below, or open/download a copy for offline reading.</p>
+    </div>
+
+    <div class="pdf-showcase">
+      <div class="pdf-toolbar">
+        <div class="pdf-doc-info">
+          <span class="pdf-doc-title">Proposal: Full Workspace Cleanup and Renovation</span>
+          <span class="pdf-doc-meta">Original Initiative Document · PDF Format</span>
+        </div>
+        <div class="pdf-actions">
+          <a href="robotics-proposal.pdf" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Open PDF ↗</a>
+          <a href="robotics-proposal.pdf" download="Robotics_Initiative_Proposal.pdf" class="btn btn-primary btn-sm">Download PDF ↓</a>
+        </div>
+      </div>
+
+      <div class="pdf-frame-wrapper">
+        <iframe
+          class="pdf-frame"
+          src="robotics-proposal.pdf#view=FitH"
+          title="Proposal: Full Workspace Cleanup and Renovation">
+        </iframe>
+      </div>
+
+      <div class="pdf-mobile-fallback">
+        <span>Viewing on mobile or having trouble loading the embedded viewer?</span>
+        <a href="robotics-proposal.pdf" target="_blank" rel="noopener">Open Full PDF Directly ↗</a>
+      </div>
+    </div>
+
+    <div class="btn-group">
+      <a href="index.html#projects" class="btn btn-primary">← Back to Main Portfolio</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2026 Adhirit Panda</span>
+    <span>Systems &amp; Hardware Design</span>
+  </footer>
+</div>
+
+</body>
+</html>

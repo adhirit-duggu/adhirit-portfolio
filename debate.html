@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Speech &amp; Debate — Adhirit Panda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg-main:       #FAF8F5; /* Warm sunny cream */
+    --bg-card:       #FFFFFF;
+    --text-dark:     #1E2522; /* Deep warm slate */
+    --text-muted:    #58635F;
+    --accent-terra:  #D96B43; /* Vibrant terracotta */
+    --accent-sage:   #2E7D62; /* Vibrant forest sage */
+    --accent-amber:  #E8A838; /* Warm gold/amber */
+    --border-subtle: rgba(30, 37, 34, 0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg-main);
+    color: var(--text-dark);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    line-height: 1.6;
+    padding: 0 1.5rem;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  /* Nav */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2.5rem 0;
+    border-bottom: 2px solid var(--border-subtle);
+  }
+  .nav-brand {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .nav-links { display: flex; gap: 1.6rem; list-style: none; flex-wrap: wrap; }
+  .nav-links a {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--accent-terra); }
+
+  /* Hero Section */
+  .project-hero {
+    padding: 4.5rem 0 2.5rem;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.85rem;
+    color: var(--accent-sage);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: rgba(46, 125, 98, 0.1);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+  }
+  .project-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.2rem;
+    color: var(--text-dark);
+  }
+  .project-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    max-width: 680px;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Tags */
+  .tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .tag {
+    font-size: 0.8rem;
+    padding: 0.35rem 0.8rem;
+    background: var(--bg-card);
+    color: var(--accent-sage);
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 20px;
+    font-weight: 700;
+  }
+
+  /* Content Sections */
+  section {
+    padding: 3.5rem 0;
+    border-top: 2px solid var(--border-subtle);
+  }
+  .section-label {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--accent-sage);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+  }
+  .section-body {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    max-width: 720px;
+  }
+  .section-body p { margin-bottom: 1rem; }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    padding-left: 1.8rem;
+    border-left: 3px solid var(--border-subtle);
+    margin-top: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 2rem;
+  }
+  .timeline-item:last-child { margin-bottom: 0; }
+
+  .timeline-dot {
+    position: absolute;
+    left: calc(-1.8rem - 7px);
+    top: 4px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent-terra);
+    border: 3px solid var(--bg-main);
+  }
+
+  .timeline-sage .timeline-dot { background: var(--accent-sage); }
+
+  .timeline-date {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--accent-terra);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.2rem;
+  }
+
+  .timeline-sage .timeline-date { color: var(--accent-sage); }
+
+  .timeline-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 0.3rem;
+  }
+
+  .timeline-desc {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+  }
+
+  /* Collapsible Speech Accordion */
+  .speech-accordion {
+    margin-top: 1rem;
+    background: var(--bg-card);
+    border: 2px solid var(--border-subtle);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .speech-accordion:hover,
+  .speech-accordion[open] {
+    border-color: var(--accent-sage);
+    box-shadow: 0 6px 18px rgba(46, 125, 98, 0.08);
+  }
+
+  .speech-toggle {
+    list-style: none;
+    padding: 0.9rem 1.25rem;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--accent-sage);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+
+  .speech-toggle::-webkit-details-marker {
+    display: none;
+  }
+
+  .speech-toggle::after {
+    content: "Read Full Speech +";
+    font-size: 0.78rem;
+    background: rgba(46, 125, 98, 0.1);
+    color: var(--accent-sage);
+    padding: 0.3rem 0.75rem;
+    border-radius: 20px;
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  .speech-accordion[open] .speech-toggle::after {
+    content: "Close Speech −";
+    background: var(--accent-sage);
+    color: #FFFFFF;
+  }
+
+  .speech-content {
+    padding: 1.5rem;
+    border-top: 1.5px solid var(--border-subtle);
+    background: #FCFBFA;
+    max-height: 460px;
+    overflow-y: auto;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    line-height: 1.75;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent-sage) transparent;
+  }
+
+  .speech-content h4 {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--accent-sage);
+    margin-top: 1.4rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .speech-content h4:first-child {
+    margin-top: 0;
+  }
+
+  .speech-content p {
+    margin-bottom: 1rem;
+    color: var(--text-muted);
+  }
+
+  .speech-content p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Horizontal Photo Carousel / Gallery */
+  .photo-gallery-wrapper {
+    margin-top: 1.5rem;
+  }
+  .gallery-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.8rem;
+  }
+  .photo-gallery {
+    display: flex;
+    gap: 1.2rem;
+    overflow-x: auto;
+    padding-bottom: 1rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent-terra) transparent;
+  }
+
+  .photo-card {
+    flex: 0 0 280px;
+    scroll-snap-align: start;
+    background: var(--bg-card);
+    border: 2px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 0.8rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .photo-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  }
+
+  .photo-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 0.8rem;
+  }
+
+  .photo-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.4rem;
+  }
+
+  .photo-date {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    background: var(--accent-amber);
+    padding: 0.15rem 0.5rem;
+    border-radius: 10px;
+  }
+
+  .photo-badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--accent-terra);
+  }
+
+  .photo-caption {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    line-height: 1.3;
+  }
+
+  /* Modal Overlay */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(30, 37, 34, 0.85);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+  }
+  .modal-overlay.active {
+    display: flex;
+  }
+
+  .modal-content {
+    background: var(--bg-main);
+    border-radius: 20px;
+    padding: 2rem;
+    max-width: 850px;
+    width: 100%;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-right: 0.5rem;
+  }
+
+  .modal-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .btn-fullscreen {
+    background: var(--accent-sage);
+    color: #ffffff;
+    border: none;
+    padding: 0.45rem 0.9rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+  }
+
+  .btn-fullscreen:hover {
+    background: #24634d;
+    transform: translateY(-1px);
+  }
+
+  .modal-close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  .modal-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--text-dark);
+  }
+
+  /* Modal Scroller & Interactive Zoom */
+  .modal-scroller {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 0.5rem 0;
+  }
+
+  .img-zoom-container {
+    flex: 0 0 85%;
+    height: 440px;
+    background: #1e2522;
+    border-radius: 12px;
+    scroll-snap-align: center;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+  }
+
+  .img-zoom-container img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    transform-origin: center center;
+    transition: transform 0.05s ease-out;
+    cursor: grab;
+  }
+
+  .img-zoom-container img:active {
+    cursor: grabbing;
+  }
+
+  .modal-hint {
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-top: 0.8rem;
+  }
+
+  /* Fullscreen Overrides */
+  .modal-overlay:fullscreen {
+    background: rgba(15, 18, 17, 0.96);
+    padding: 1.5rem;
+  }
+
+  .modal-overlay:fullscreen .modal-content {
+    max-width: 100vw;
+    width: 100%;
+    height: 100vh;
+    background: transparent;
+    box-shadow: none;
+    padding: 1rem 2rem;
+  }
+
+  .modal-overlay:fullscreen .modal-title,
+  .modal-overlay:fullscreen .modal-close {
+    color: #ffffff;
+  }
+
+  .modal-overlay:fullscreen .modal-scroller {
+    flex: 1;
+    align-items: center;
+  }
+
+  .modal-overlay:fullscreen .img-zoom-container {
+    flex: 0 0 90vw;
+    height: 80vh;
+    background: transparent;
+  }
+
+  .modal-overlay:fullscreen .modal-hint {
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  /* Vendor Prefix handling for fullscreen */
+  .modal-overlay:-webkit-full-screen {
+    background: rgba(15, 18, 17, 0.96);
+    padding: 1.5rem;
+  }
+  .modal-overlay:-webkit-full-screen .modal-content {
+    max-width: 100vw;
+    width: 100%;
+    height: 100vh;
+    background: transparent;
+    box-shadow: none;
+    padding: 1rem 2rem;
+  }
+  .modal-overlay:-webkit-full-screen .modal-title,
+  .modal-overlay:-webkit-full-screen .modal-close {
+    color: #ffffff;
+  }
+  .modal-overlay:-webkit-full-screen .modal-scroller {
+    flex: 1;
+    align-items: center;
+  }
+  .modal-overlay:-webkit-full-screen .img-zoom-container {
+    flex: 0 0 90vw;
+    height: 80vh;
+    background: transparent;
+  }
+
+  /* Buttons */
+  .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+  .btn {
+    display: inline-block;
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 0.85rem 1.8rem;
+    text-decoration: none;
+    border-radius: 30px;
+    transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  .btn-primary {
+    background: var(--accent-terra);
+    color: #FFFFFF;
+    box-shadow: 0 4px 15px rgba(217, 107, 67, 0.3);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(217, 107, 67, 0.4);
+  }
+  .btn-secondary {
+    background: var(--bg-card);
+    color: var(--text-dark);
+    border: 2px solid var(--border-subtle);
+  }
+  .btn-secondary:hover {
+    border-color: var(--accent-sage);
+    color: var(--accent-sage);
+    transform: translateY(-2px);
+  }
+
+  /* Footer */
+  footer {
+    padding: 2.5rem 0;
+    border-top: 2px solid var(--border-subtle);
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-brand">ADHIRIT PANDA</a>
+    <ul class="nav-links">
+      <li><a href="index.html#projects">Projects</a></li>
+      <li><a href="aeris.html">AERIS</a></li>
+      <li><a href="robotics-proposal.html">Robotics Initiative</a></li>
+      <li><a href="robotics-season-plan.html">Season Plan</a></li>
+      <li><a href="debate.html" class="active">Speech &amp; Debate</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header class="project-hero">
+    <div class="hero-eyebrow">Public Speaking &amp; Policy Advocacy</div>
+    <h1 class="project-title">Speech &amp; Debate</h1>
+    <p class="project-subtitle">
+      Active member of the National Speech &amp; Debate Association (NSDA), specializing in competitive speech, policy advocacy, and club leadership.
+    </p>
+
+    <div class="tags">
+      <span class="tag">NSDA Member</span>
+      <span class="tag">Club Secretary</span>
+      <span class="tag">Public Speaking</span>
+      <span class="tag">2 Years Active</span>
+    </div>
+  </header>
+
+  <!-- OVERVIEW -->
+  <section>
+    <div class="section-label">Overview</div>
+    <div class="section-body">
+      <p>As an active member of the National Speech &amp; Debate Association (NSDA), I have competed on my high school team for two years, focusing on Original Oratory and Extemporaneous Speaking.</p>
+      <p>Currently serving as the Club Secretary, I manage team communications, organize tournament logistics, and assist in leading weekly novice practice sessions to prepare incoming speakers for competition.</p>
+
+      <div class="btn-group">
+        <a href="index.html#projects" class="btn btn-secondary">← Back to Portfolio</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM WEB PLATFORMS -->
+  <section>
+    <div class="section-label">Team Web Platforms</div>
+    <div class="section-body">
+      <p>I designed and built our team’s official website on GitHub to centralize tournament schedules, announcements, and speaker resources. Ahead of our coach’s maternity leave, I recreated the design and elements in Canva so she could easily manage updates without needing to edit code.</p>
+
+      <div class="btn-group">
+        <a href="https://fmhs-speech-and-debate.github.io/SpeechandDebateFMHS/" target="_blank" class="btn btn-primary">GitHub Site ↗</a>
+        <a href="https://kinsleydelcourt.my.canva.site/dahbsl2gxv8/" target="_blank" class="btn btn-secondary">Canva Site ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE 1: AWARDS & RECOGNITION -->
+  <section>
+    <div class="section-label">Achievements &amp; Tournament Results</div>
+    
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2026</div>
+        <div class="timeline-title"></div>
+        <div class="timeline-desc"></div>
+      </div>
+    </div>
+
+    <!-- AWARDS PHOTO SCROLLER -->
+    <div class="photo-gallery-wrapper">
+      <div class="gallery-title">📷 Tournament &amp; Award Gallery (Click card to view photos →)</div>
+      <div class="photo-gallery">
+        <!-- Add photo-card items here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE 2: RESEARCH & SPEECHES -->
+  <section>
+    <div class="section-label">Key Research &amp; Speeches</div>
+    
+    <div class="timeline timeline-sage">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2026</div>
+        <div class="timeline-title">Reforming School Bereavement &amp; Attendance Policies</div>
+        <div class="timeline-desc">Investigated the emotional and academic toll of rigid school absence limits on grieving students, advocating for culturally responsive leave policies, streamlined administrative requests, and structured academic recovery plans.</div>
+        
+        <!-- COLLAPSIBLE SPEECH READER -->
+        <details class="speech-accordion">
+          <summary class="speech-toggle">One Step at a Time: Reforming School Bereavement Policies</summary>
+          <div class="speech-content">
+            <h4>Introduction</h4>
+            <p>I remember getting out of that cramped car, my feet thumping against the steps as I made my way up an old, yellowed staircase. I reached the top, stood in front of a heavy wooden door, carefully decorated but somehow untouched-looking, and opened it. It had been four years, and yet nothing seemed to have changed. Except he wasn’t there to embrace me.</p>
+            <p>Last year, my grandfather passed away. My family made the trip to be together, to grieve, and to honor him. But I stayed behind. Why? Because I had school. I had tests. I had homework. I had responsibilities that I couldn’t just put aside. And while I understand that school is important, I couldn’t help but wonder: Why should students have to choose between their education and being there for their families during some of life’s most important moments?</p>
+            <p>My school, for example, provides five days of bereavement leave. But this isn’t about whether five days is enough or too little. My school’s policy is an example of a much broader issue: the lack of flexibility in school bereavement policies. Grief is not a one-size-fits-all. So why should bereavement policies be?</p>
+            <p>Today, I want to take you through three steps: first, recognizing the flaws in current policies; second, understanding the impact they have on students; and finally, reaching the summit by building a more flexible approach.</p>
+
+            <h4>Step One: The Foundation — Recognizing the Problem</h4>
+            <p>Before we can build a better system, we have to recognize where the current one falls short. Many school bereavement policies rely on a fixed number of excused days. While these policies may be intended to provide support, they don’t always account for the different circumstances students face.</p>
+            <p>Think about it. Not every family grieves in the same exact way. Not every culture observes the same traditions. And not every student has the same circumstances when a loved one passes away. Some families may need to travel internationally. Some religious ceremonies may last several days. Others may have additional memorials or family obligations that take place weeks or even months after the initial loss.</p>
+            <p>And this isn't an issue affecting just a small number of families. According to Judi's House/JAG Institute's 2026 Childhood Bereavement Estimation Model, approximately 6.6 million children in the United States are estimated to experience the death of a parent or sibling before turning 18. That's millions of children who may have to navigate the challenges of grief while continuing their education.</p>
+            <p>The problem isn’t that schools have attendance policies. Schools need structure, and they need to help students stay on track academically. The problem is when that structure leaves little room for the realities of students’ lives. A policy designed to support students shouldn’t create another obstacle for them to overcome. And that brings us to our next step: understanding what happens when students are expected to return to normal while their lives are anything but normal.</p>
+
+            <h4>Step Two: The Ascent — Understanding the Impact</h4>
+            <p>When students have to manage grief and their education at the same time, it can affect students emotionally and academically.</p>
+            <p>Let’s start with the emotional side. Imagine having to leave your family, return to school, and act as though everything is normal. You walk into class, sit through lessons, complete assignments, and take tests, all while trying to process the loss of someone important to you. A 2018 study published in the American Journal of Psychiatry found that children who experienced the sudden death of a parent had approximately 2.67 times the risk of developing depression compared with nonbereaved children, even after researchers accounted for preexisting risk factors.</p>
+            <p>And these emotional effects don't necessarily disappear when a student walks back into the classroom. For some, missing important family moments can also bring feelings of regret that stay with them long afterward. At Oral Roberts University's 2024 graduation, Pastor Rick Warren shared a powerful reminder: “When people are dying and they know their time is short, what they want in the room is not things or trophies or achievements. What they want are the people they love.”</p>
+            <p>But the impact isn’t just emotional. It can affect students academically, too. A 2022 study published in JAMA Network Open, examining more than 900,000 children in Sweden, found that children who experienced the death of a parent before completing compulsory education had significantly lower school grades than their siblings who experienced parental death after completing school. Even after accounting for shared family factors, the association remained statistically significant.</p>
+            <p>Think about what this means. A student's personal circumstances can follow them right into the classroom, affecting their ability to keep up academically. And even beyond that, think about what happens when a student misses school. Assignments accumulate. Tests still happen. Especially in high school, catching up isn’t always as simple as completing a few worksheets.</p>
+            <p>I experienced this firsthand. When I traveled for my grandfather’s one-year funeral ritual this year, I missed just four days of school. In those four days, I missed three quizzes and more than six assignments. Four days. I was fortunate. I was able to work things out with my school. But not everyone gets that opportunity. Relying on individual exceptions isn’t fair to every student. Some students may not even realize they can ask for an exception. Others may ask and still be denied. And that’s the problem. An official, flexible policy helps ensure that everyone has the same opportunity to request accommodations and receive a fair chance to catch up academically. So, if the foundation is recognizing the problem, and the ascent is understanding its impact, how do we reach the summit?</p>
+
+            <h4>Step Three: The Summit — Building the Solution</h4>
+            <p>The solution isn’t to eliminate attendance expectations or give every student unlimited time away from school. It’s to create bereavement policies that recognize that students have different circumstances and provide a consistent way to support them. I believe schools can take three practical steps.</p>
+            <p>First, establish flexible bereavement periods. Instead of relying entirely on one fixed number of days, schools should consider the student’s individual circumstances, including travel requirements, cultural traditions, and religious observances. This doesn’t mean every request must be treated identically. It means every student should have a fair opportunity to explain their circumstances and receive appropriate consideration.</p>
+            <p>Second, simplify the request process. Students and families dealing with a loss shouldn’t have to navigate an overwhelming process or provide excessive documentation just to request support. Schools could designate a counselor or administrator as the main point of contact, making it clear who families should approach, what information is needed, and how requests will be considered.</p>
+            <p>Third, provide personalized academic recovery plans. Being excused from school doesn’t automatically make the missed work disappear. Students should have a clear plan for making up assignments, accessing missed instruction, and rescheduling assessments when appropriate. Together, these changes would allow schools to maintain academic expectations. And most importantly, they would make support part of the policy itself, rather than something students have to hope they’ll receive as an exception.</p>
+
+            <h4>Conclusion: Reaching the Summit</h4>
+            <p>When I think back to that staircase, I remember how familiar it felt. The same steps, the same door, the same place I had visited so many times before. But this time, something was different. I couldn’t bring my grandfather back. I couldn’t change what happened. But I could recognize that no student should have to feel that choosing between school and family is their only option. Because bereavement policies shouldn’t force students to fit their grief into a predetermined number of days. They should recognize that every family is different, every loss is different, and every student deserves the opportunity to be supported.</p>
+            <p>As President Barack Obama said in his 2008 Super Tuesday speech, “Change will not come if we wait for some other person or if we wait for some other time. We are the ones we've been waiting for. We are the change that we seek.” Change doesn’t have to happen all at once. It starts with recognizing a problem, understanding its impact, and taking the steps to build something better. One step at a time. Because no student should have to choose between being there for their family and being successful in their education.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <div class="btn-group">
+      <a href="index.html#projects" class="btn btn-primary">← Back to Main Portfolio</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2026 Adhirit Panda</span>
+    <span>Systems &amp; Hardware Design</span>
+  </footer>
+</div>
+
+<!-- POPUP LIGHTBOX MODAL -->
+<div id="photo-modal" class="modal-overlay" onclick="closeModal(event)">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 id="modal-title" class="modal-title">Event Title</h3>
+      <div class="modal-actions">
+        <button class="btn-fullscreen" onclick="toggleFullscreen()">⛶ Fullscreen Scroller</button>
+        <button class="modal-close" onclick="closeModal(event)">✕</button>
+      </div>
+    </div>
+
+    <div id="modal-scroller" class="modal-scroller">
+      <!-- Dynamic images inserted here -->
+    </div>
+    <p class="modal-hint">← Scroll/Swipe photos | Scroll mouse wheel to Zoom | Click &amp; Drag to Pan →</p>
+  </div>
+</div>
+
+<script>
+  function openModal(images, title) {
+    const modal = document.getElementById('photo-modal');
+    const scroller = document.getElementById('modal-scroller');
+    document.getElementById('modal-title').innerText = title;
+    
+    scroller.innerHTML = '';
+    images.forEach(src => {
+      const container = document.createElement('div');
+      container.className = 'img-zoom-container';
+
+      const img = document.createElement('img');
+      img.src = src;
+      
+      // Attach mouse wheel zoom & drag pan
+      setupZoomAndPan(container, img);
+      
+      // Double click to toggle fullscreen
+      img.ondblclick = toggleFullscreen;
+
+      container.appendChild(img);
+      scroller.appendChild(container);
+    });
+
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function setupZoomAndPan(container, img) {
+    let scale = 1;
+    let translateX = 0;
+    let translateY = 0;
+    let isDragging = false;
+    let startX = 0;
+    let startY = 0;
+
+    function updateTransform() {
+      img.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+    }
+
+    // Scroll wheel zoom
+    container.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const zoomFactor = 0.15;
+      if (e.deltaY < 0) {
+        scale = Math.min(scale + zoomFactor, 4); // Max 4x zoom
+      } else {
+        scale = Math.max(scale - zoomFactor, 1); // Min 1x zoom
+        if (scale === 1) {
+          translateX = 0;
+          translateY = 0;
+        }
+      }
+      updateTransform();
+    }, { passive: false });
+
+    // Drag to pan when zoomed in
+    img.addEventListener('mousedown', (e) => {
+      if (scale > 1) {
+        isDragging = true;
+        startX = e.clientX - translateX;
+        startY = e.clientY - translateY;
+      }
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      translateX = e.clientX - startX;
+      translateY = e.clientY - startY;
+      updateTransform();
+    });
+
+    window.addEventListener('mouseup', () => {
+      isDragging = false;
+    });
+  }
+
+  function toggleFullscreen() {
+    const modal = document.getElementById('photo-modal');
+
+    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+      if (modal.requestFullscreen) {
+        modal.requestFullscreen();
+      } else if (modal.webkitRequestFullscreen) {
+        modal.webkitRequestFullscreen();
+      } else if (modal.msRequestFullscreen) {
+        modal.msRequestFullscreen();
+      }
+    } else {
+      if (document.exitFullscreen) {
+        document.exitFullscreen();
+      } else if (document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
+      }
+    }
+  }
+
+  function closeModal(e) {
+    if (e.target.classList.contains('modal-overlay') || e.target.classList.contains('modal-close')) {
+      const modal = document.getElementById('photo-modal');
+      
+      if (document.fullscreenElement || document.webkitFullscreenElement) {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        } else if (document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        }
+      }
+      
+      modal.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+  }
+</script>
+
+</body>
+</html>

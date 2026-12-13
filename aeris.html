@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AERIS Disaster Raft — Adhirit Panda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg-main:       #FAF8F5; /* Warm sunny cream */
+    --bg-card:       #FFFFFF;
+    --text-dark:     #1E2522; /* Deep warm slate */
+    --text-muted:    #58635F;
+    --accent-terra:  #D96B43; /* Vibrant terracotta */
+    --accent-sage:   #2E7D62; /* Vibrant forest sage */
+    --accent-amber:  #E8A838; /* Warm gold/amber */
+    --border-subtle: rgba(30, 37, 34, 0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg-main);
+    color: var(--text-dark);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    line-height: 1.6;
+    padding: 0 1.5rem;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  /* Nav */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2.5rem 0;
+    border-bottom: 2px solid var(--border-subtle);
+  }
+  .nav-brand {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .nav-links { display: flex; gap: 1.6rem; list-style: none; flex-wrap: wrap; }
+  .nav-links a {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--accent-terra); }
+
+  /* Hero Section */
+  .project-hero {
+    padding: 4.5rem 0 2.5rem;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.85rem;
+    color: var(--accent-sage);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: rgba(46, 125, 98, 0.1);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+  }
+  .project-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.2rem;
+    color: var(--text-dark);
+  }
+  .project-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    max-width: 680px;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Tags */
+  .tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .tag {
+    font-size: 0.8rem;
+    padding: 0.35rem 0.8rem;
+    background: var(--bg-card);
+    color: var(--accent-sage);
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 20px;
+    font-weight: 700;
+  }
+
+  /* Content Sections */
+  section {
+    padding: 3.5rem 0;
+    border-top: 2px solid var(--border-subtle);
+  }
+  .section-label {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--accent-sage);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+  }
+  .section-body {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    max-width: 720px;
+  }
+  .section-body p { margin-bottom: 1rem; }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    padding-left: 1.8rem;
+    border-left: 3px solid var(--border-subtle);
+    margin-top: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 2rem;
+  }
+  .timeline-item:last-child { margin-bottom: 0; }
+
+  .timeline-dot {
+    position: absolute;
+    left: calc(-1.8rem - 7px);
+    top: 4px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent-terra);
+    border: 3px solid var(--bg-main);
+  }
+
+  .timeline-sage .timeline-dot { background: var(--accent-sage); }
+
+  .timeline-date {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--accent-terra);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.2rem;
+  }
+
+  .timeline-sage .timeline-date { color: var(--accent-sage); }
+
+  .timeline-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 0.3rem;
+  }
+
+  .timeline-desc {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+  }
+
+  /* Horizontal Photo Carousel / Gallery */
+  .photo-gallery-wrapper {
+    margin-top: 1.5rem;
+  }
+  .gallery-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.8rem;
+  }
+  .photo-gallery {
+    display: flex;
+    gap: 1.2rem;
+    overflow-x: auto;
+    padding-bottom: 1rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent-terra) transparent;
+  }
+
+  .photo-card {
+    flex: 0 0 280px;
+    scroll-snap-align: start;
+    background: var(--bg-card);
+    border: 2px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 0.8rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .photo-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  }
+
+  .photo-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 0.8rem;
+  }
+
+  .photo-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.4rem;
+  }
+
+  .photo-date {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    background: var(--accent-amber);
+    padding: 0.15rem 0.5rem;
+    border-radius: 10px;
+  }
+
+  .photo-badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--accent-terra);
+  }
+
+  .photo-caption {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    line-height: 1.3;
+  }
+
+  /* Modal Overlay */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(30, 37, 34, 0.85);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+  }
+  .modal-overlay.active {
+    display: flex;
+  }
+
+  .modal-content {
+    background: var(--bg-main);
+    border-radius: 20px;
+    padding: 2rem;
+    max-width: 850px;
+    width: 100%;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-right: 0.5rem;
+  }
+
+  .modal-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .btn-fullscreen {
+    background: var(--accent-sage);
+    color: #ffffff;
+    border: none;
+    padding: 0.45rem 0.9rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+  }
+
+  .btn-fullscreen:hover {
+    background: #24634d;
+    transform: translateY(-1px);
+  }
+
+  .modal-close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  .modal-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--text-dark);
+  }
+
+  /* Modal Scroller & Interactive Zoom */
+  .modal-scroller {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 0.5rem 0;
+  }
+
+  .img-zoom-container {
+    flex: 0 0 85%;
+    height: 440px;
+    background: #1e2522;
+    border-radius: 12px;
+    scroll-snap-align: center;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+  }
+
+  .img-zoom-container img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    transform-origin: center center;
+    transition: transform 0.05s ease-out;
+    cursor: grab;
+  }
+
+  .img-zoom-container img:active {
+    cursor: grabbing;
+  }
+
+  .modal-hint {
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-top: 0.8rem;
+  }
+
+  /* Fullscreen Overrides */
+  .modal-overlay:fullscreen {
+    background: rgba(15, 18, 17, 0.96);
+    padding: 1.5rem;
+  }
+
+  .modal-overlay:fullscreen .modal-content {
+    max-width: 100vw;
+    width: 100%;
+    height: 100vh;
+    background: transparent;
+    box-shadow: none;
+    padding: 1rem 2rem;
+  }
+
+  .modal-overlay:fullscreen .modal-title,
+  .modal-overlay:fullscreen .modal-close {
+    color: #ffffff;
+  }
+
+  .modal-overlay:fullscreen .modal-scroller {
+    flex: 1;
+    align-items: center;
+  }
+
+  .modal-overlay:fullscreen .img-zoom-container {
+    flex: 0 0 90vw;
+    height: 80vh;
+    background: transparent;
+  }
+
+  .modal-overlay:fullscreen .modal-hint {
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  /* Vendor Prefix handling for fullscreen */
+  .modal-overlay:-webkit-full-screen {
+    background: rgba(15, 18, 17, 0.96);
+    padding: 1.5rem;
+  }
+  .modal-overlay:-webkit-full-screen .modal-content {
+    max-width: 100vw;
+    width: 100%;
+    height: 100vh;
+    background: transparent;
+    box-shadow: none;
+    padding: 1rem 2rem;
+  }
+  .modal-overlay:-webkit-full-screen .modal-title,
+  .modal-overlay:-webkit-full-screen .modal-close {
+    color: #ffffff;
+  }
+  .modal-overlay:-webkit-full-screen .modal-scroller {
+    flex: 1;
+    align-items: center;
+  }
+  .modal-overlay:-webkit-full-screen .img-zoom-container {
+    flex: 0 0 90vw;
+    height: 80vh;
+    background: transparent;
+  }
+
+  /* Buttons */
+  .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+  .btn {
+    display: inline-block;
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 0.85rem 1.8rem;
+    text-decoration: none;
+    border-radius: 30px;
+    transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  .btn-primary {
+    background: var(--accent-terra);
+    color: #FFFFFF;
+    box-shadow: 0 4px 15px rgba(217, 107, 67, 0.3);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(217, 107, 67, 0.4);
+  }
+  .btn-secondary {
+    background: var(--bg-card);
+    color: var(--text-dark);
+    border: 2px solid var(--border-subtle);
+  }
+  .btn-secondary:hover {
+    border-color: var(--accent-sage);
+    color: var(--accent-sage);
+    transform: translateY(-2px);
+  }
+
+  /* Footer */
+  footer {
+    padding: 2.5rem 0;
+    border-top: 2px solid var(--border-subtle);
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-brand">ADHIRIT PANDA</a>
+    <ul class="nav-links">
+      <li><a href="index.html#projects">Projects</a></li>
+      <li><a href="aeris.html" class="active">AERIS</a></li>
+      <li><a href="robotics-proposal.html">Robotics Initiative</a></li>
+      <li><a href="robotics-season-plan.html">Season Plan</a></li>
+      <li><a href="debate.html">Speech &amp; Debate</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header class="project-hero">
+    <div class="hero-eyebrow">Disaster Response Hardware</div>
+    <h1 class="project-title">AERIS Disaster Raft</h1>
+    <p class="project-subtitle">
+      Auto-deploying life raft system engineered for rapid flood emergency response.
+    </p>
+
+    <div class="tags">
+      <span class="tag">MIT-Lemelson</span>
+      <span class="tag">Samsung Solve</span>
+      <span class="tag">Active Prototyping</span>
+    </div>
+  </header>
+
+  <!-- OVERVIEW -->
+  <section>
+    <div class="section-label">Project Overview</div>
+    <div class="section-body">
+      <p>AERIS is an automated, rapid-deploying flotation and rescue raft designed to address immediate emergency flood scenarios.</p>
+      <p>Built with a focus on structural mechanics and low-cost deployment, AERIS aims to bridge critical gap times in disaster response before heavy emergency equipment arrives.</p>
+
+      <div class="btn-group">
+        <a href="https://example.com" target="_blank" class="btn btn-primary">Visit Official AERIS Website ↗</a>
+        <a href="index.html#projects" class="btn btn-secondary">← Back to Portfolio</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE 1: AWARDS & RECOGNITION -->
+  <section>
+    <div class="section-label">Awards &amp; Recognitions</div>
+    
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2025–2026</div>
+        <div class="timeline-title">MIT-Lemelson InvenTeam Candidate</div>
+        <div class="timeline-desc">Submitted full engineering proposal and prototype designs for national disaster response hardware funding.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2025</div>
+        <div class="timeline-title">Samsung Solve for Tomorrow Finalist / State Winner</div>
+        <div class="timeline-desc">Recognized for applying STEM technology to solve critical local flood emergency challenges.</div>
+      </div>
+    </div>
+
+    <!-- AWARDS PHOTO SCROLLER -->
+    <div class="photo-gallery-wrapper">
+      <div class="gallery-title">📷 Recognition &amp; Event Gallery (Click card to view photos →)</div>
+      <div class="photo-gallery">
+        <div class="photo-card" onclick="openModal(['i/sciencefair.stand.jpg', 'i/sciencefair.full.jpg','i/award.jpg'], 'Winning Showcase at Fort Mill High School Science Fair')">
+          <img src="i/sciencefair.stand.jpg" alt="Samsung Award Ceremony">
+          <div class="photo-meta">
+            <span class="photo-date">APR 24th 2026</span>
+            <span class="photo-badge">📸 3 Photos</span>
+          </div>
+          <div class="photo-caption">Winning Showcase at Fort Mill High School Science Fair</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE 2: AERIS DEVELOPMENT UPDATES -->
+  <section>
+    <div class="section-label">AERIS Technical Updates</div>
+    
+    <div class="timeline timeline-sage">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Phase 3 — Present</div>
+        <div class="timeline-title">Cellular Buoyancy &amp; Rapid Inflation Testing</div>
+        <div class="timeline-desc">Conducting physical stress tests on inflation triggers and structural high-buoyancy cellular geometry.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Phase 2 — 2025</div>
+        <div class="timeline-title">CAD Modeling &amp; Prototyping</div>
+        <div class="timeline-desc">Designed CAD models for automated release valves and rapid-deployment raft housing.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Phase 1 — 2024</div>
+        <div class="timeline-title">Concept &amp; Structural Mechanics Research</div>
+        <div class="timeline-desc">Identified critical response delays in emergency flood zones and established baseline raft design criteria.</div>
+      </div>
+    </div>
+
+    <!-- TECHNICAL UPDATES PHOTO SCROLLER -->
+    <div class="photo-gallery-wrapper">
+      <div class="gallery-title">📷 Build &amp; Prototype Log (Click card to view photos →)</div>
+      <div class="photo-gallery">
+        <div class="photo-card" onclick="openModal(['i/unnamed (1).jpg', 'i/unnamed (1).jpg'], 'High-pressure valve deployment test run')">
+          <img src="i/unnamed (1).jpg" alt="Rapid Inflation Rig Test">
+          <div class="photo-meta">
+            <span class="photo-date">JAN 18, 2026</span>
+            <span class="photo-badge">📸 2 Photos</span>
+          </div>
+          <div class="photo-caption">High-pressure valve deployment test run</div>
+        </div>
+
+        <div class="photo-card" onclick="openModal(['i/unnamed (1).jpg'], 'Initial internal chamber geometry & CAD design')">
+          <img src="i/unnamed (1).jpg" alt="CAD Chamber Renders">
+          <div class="photo-meta">
+            <span class="photo-date">AUG 24, 2025</span>
+            <span class="photo-badge">📸 1 Photo</span>
+          </div>
+          <div class="photo-caption">Initial internal chamber geometry &amp; air-flow CAD design</div>
+        </div>
+
+        <div class="photo-card" onclick="openModal(['i/unnamed (1).jpg', 'i/unnamed (1).jpg'], 'Buoyancy stress testing on initial prototype frame')">
+          <img src="i/unnamed (1).jpg" alt="Stress Test Mesh">
+          <div class="photo-meta">
+            <span class="photo-date">OCT 11, 2024</span>
+            <span class="photo-badge">📸 2 Photos</span>
+          </div>
+          <div class="photo-caption">Buoyancy stress testing on initial prototype frame</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-group">
+      <a href="index.html#projects" class="btn btn-primary">← Back to Main Portfolio</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2026 Adhirit Panda</span>
+    <span>Systems &amp; Hardware Design</span>
+  </footer>
+</div>
+
+<!-- POPUP LIGHTBOX MODAL -->
+<div id="photo-modal" class="modal-overlay" onclick="closeModal(event)">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 id="modal-title" class="modal-title">Event Title</h3>
+      <div class="modal-actions">
+        <button class="btn-fullscreen" onclick="toggleFullscreen()">⛶ Fullscreen Scroller</button>
+        <button class="modal-close" onclick="closeModal(event)">✕</button>
+      </div>
+    </div>
+
+    <div id="modal-scroller" class="modal-scroller">
+      <!-- Dynamic images inserted here -->
+    </div>
+    <p class="modal-hint">← Scroll/Swipe photos | Scroll mouse wheel to Zoom | Click &amp; Drag to Pan →</p>
+  </div>
+</div>
+
+<script>
+  function openModal(images, title) {
+    const modal = document.getElementById('photo-modal');
+    const scroller = document.getElementById('modal-scroller');
+    document.getElementById('modal-title').innerText = title;
+    
+    scroller.innerHTML = '';
+    images.forEach(src => {
+      const container = document.createElement('div');
+      container.className = 'img-zoom-container';
+
+      const img = document.createElement('img');
+      img.src = src;
+      
+      // Attach Google-Photos-style mouse wheel zoom & drag pan
+      setupZoomAndPan(container, img);
+      
+      // Double click to toggle fullscreen
+      img.ondblclick = toggleFullscreen;
+
+      container.appendChild(img);
+      scroller.appendChild(container);
+    });
+
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function setupZoomAndPan(container, img) {
+    let scale = 1;
+    let translateX = 0;
+    let translateY = 0;
+    let isDragging = false;
+    let startX = 0;
+    let startY = 0;
+
+    function updateTransform() {
+      img.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+    }
+
+    // Scroll wheel zoom
+    container.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const zoomFactor = 0.15;
+      if (e.deltaY < 0) {
+        scale = Math.min(scale + zoomFactor, 4); // Max 4x zoom
+      } else {
+        scale = Math.max(scale - zoomFactor, 1); // Min 1x zoom
+        if (scale === 1) {
+          translateX = 0;
+          translateY = 0;
+        }
+      }
+      updateTransform();
+    }, { passive: false });
+
+    // Drag to pan when zoomed in
+    img.addEventListener('mousedown', (e) => {
+      if (scale > 1) {
+        isDragging = true;
+        startX = e.clientX - translateX;
+        startY = e.clientY - translateY;
+      }
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      translateX = e.clientX - startX;
+      translateY = e.clientY - startY;
+      updateTransform();
+    });
+
+    window.addEventListener('mouseup', () => {
+      isDragging = false;
+    });
+  }
+
+  function toggleFullscreen() {
+    const modal = document.getElementById('photo-modal');
+
+    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+      if (modal.requestFullscreen) {
+        modal.requestFullscreen();
+      } else if (modal.webkitRequestFullscreen) {
+        modal.webkitRequestFullscreen();
+      } else if (modal.msRequestFullscreen) {
+        modal.msRequestFullscreen();
+      }
+    } else {
+      if (document.exitFullscreen) {
+        document.exitFullscreen();
+      } else if (document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
+      }
+    }
+  }
+
+  function closeModal(e) {
+    if (e.target.classList.contains('modal-overlay') || e.target.classList.contains('modal-close')) {
+      const modal = document.getElementById('photo-modal');
+      
+      if (document.fullscreenElement || document.webkitFullscreenElement) {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        } else if (document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        }
+      }
+      
+      modal.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+  }
+</script>
+
+</body>
+</html>

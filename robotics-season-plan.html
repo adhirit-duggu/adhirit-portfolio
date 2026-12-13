@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robotics Season Plan — Adhirit Panda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg-main:       #FAF8F5; /* Warm sunny cream */
+    --bg-card:       #FFFFFF;
+    --text-dark:     #1E2522; /* Deep warm slate */
+    --text-muted:    #58635F;
+    --accent-terra:  #D96B43; /* Vibrant terracotta */
+    --accent-sage:   #2E7D62; /* Vibrant forest sage */
+    --accent-amber:  #E8A838; /* Warm gold/amber */
+    --border-subtle: rgba(30, 37, 34, 0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg-main);
+    color: var(--text-dark);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    line-height: 1.6;
+    padding: 0 1.5rem;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  /* Nav */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2.5rem 0;
+    border-bottom: 2px solid var(--border-subtle);
+  }
+  .nav-brand {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .nav-links { display: flex; gap: 1.6rem; list-style: none; flex-wrap: wrap; }
+  .nav-links a {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--accent-terra); }
+
+  /* Hero Section */
+  .project-hero {
+    padding: 4.5rem 0 2.5rem;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.85rem;
+    color: var(--accent-sage);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: rgba(46, 125, 98, 0.1);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+  }
+  .project-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.2rem;
+    color: var(--text-dark);
+  }
+  .project-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    max-width: 720px;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Tags */
+  .tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .tag {
+    font-size: 0.8rem;
+    padding: 0.35rem 0.8rem;
+    background: var(--bg-card);
+    color: var(--accent-sage);
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 20px;
+    font-weight: 700;
+  }
+
+  /* Content Sections */
+  section {
+    padding: 3.5rem 0;
+    border-top: 2px solid var(--border-subtle);
+  }
+  .section-label {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--accent-sage);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+  }
+  .section-body {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    max-width: 760px;
+  }
+  .section-body p { margin-bottom: 1rem; }
+
+  /* Two-Column Contributions Grid */
+  .contrib-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.2rem;
+  }
+  .contrib-card {
+    background: var(--bg-card);
+    border: 2px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 1.4rem;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .contrib-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent-sage);
+  }
+  .contrib-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 0.4rem;
+  }
+  .contrib-desc {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  /* Authorship & Attribution Callout */
+  .attribution-note {
+    margin-top: 1.5rem;
+    padding: 1rem 1.25rem;
+    background: rgba(46, 125, 98, 0.07);
+    border-left: 4px solid var(--accent-sage);
+    border-radius: 0 12px 12px 0;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+  }
+
+  /* Project Goals Grid */
+  .goals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+  .goal-card {
+    background: var(--bg-card);
+    border: 2px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 1.5rem;
+  }
+  .goal-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--accent-sage);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.4rem;
+  }
+  .goal-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 0.4rem;
+  }
+  .goal-desc {
+    font-size: 0.93rem;
+    color: var(--text-muted);
+  }
+
+  /* Embedded PDF Viewer Container */
+  .pdf-showcase {
+    background: var(--bg-card);
+    border: 2px solid var(--border-subtle);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    margin-top: 1rem;
+  }
+  .pdf-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1.1rem 1.5rem;
+    background: #FCFBFA;
+    border-bottom: 2px solid var(--border-subtle);
+  }
+  .pdf-doc-info {
+    display: flex;
+    flex-direction: column;
+  }
+  .pdf-doc-title {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--text-dark);
+  }
+  .pdf-doc-meta {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .pdf-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .pdf-frame-wrapper {
+    position: relative;
+    width: 100%;
+    height: 680px;
+    background: #EAE6DF;
+  }
+  .pdf-frame {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+  .pdf-mobile-fallback {
+    padding: 1rem 1.5rem;
+    background: #FCFBFA;
+    border-top: 1.5px solid var(--border-subtle);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .pdf-mobile-fallback a {
+    color: var(--accent-terra);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .pdf-mobile-fallback a:hover {
+    text-decoration: underline;
+  }
+
+  /* Buttons */
+  .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.75rem; }
+  .btn {
+    display: inline-block;
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 0.75rem 1.5rem;
+    text-decoration: none;
+    border-radius: 30px;
+    transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  .btn-sm {
+    font-size: 0.84rem;
+    padding: 0.55rem 1.15rem;
+  }
+  .btn-primary {
+    background: var(--accent-terra);
+    color: #FFFFFF;
+    box-shadow: 0 4px 15px rgba(217, 107, 67, 0.25);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(217, 107, 67, 0.35);
+  }
+  .btn-secondary {
+    background: var(--bg-card);
+    color: var(--text-dark);
+    border: 2px solid var(--border-subtle);
+  }
+  .btn-secondary:hover {
+    border-color: var(--accent-sage);
+    color: var(--accent-sage);
+    transform: translateY(-2px);
+  }
+
+  /* Footer */
+  footer {
+    padding: 2.5rem 0;
+    border-top: 2px solid var(--border-subtle);
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 700px) {
+    .pdf-frame-wrapper { height: 460px; }
+    .pdf-toolbar { padding: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-brand">ADHIRIT PANDA</a>
+    <ul class="nav-links">
+      <li><a href="index.html#projects">Projects</a></li>
+      <li><a href="aeris.html">AERIS</a></li>
+      <li><a href="robotics-proposal.html">Robotics Initiative</a></li>
+      <li><a href="robotics-season-plan.html" class="active">Season Plan</a></li>
+      <li><a href="debate.html">Speech &amp; Debate</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header class="project-hero">
+    <div class="hero-eyebrow">FRC 2027 · Systems &amp; Season Roadmap</div>
+    <h1 class="project-title">Robotics Season Plan</h1>
+    <p class="project-subtitle">
+      Complete team organization, iterative Alpha-to-Beta robot architecture, and meeting-by-meeting development timeline from December 1, 2026 through May 1, 2027.
+    </p>
+
+    <div class="tags">
+      <span class="tag">FRC 2027 Roadmap</span>
+      <span class="tag">Alpha &amp; Beta Prototyping</span>
+      <span class="tag">Systems Engineering</span>
+      <span class="tag">Cross-Functional Scheduling</span>
+    </div>
+  </header>
+
+  <!-- 1. PROJECT OVERVIEW -->
+  <section id="overview">
+    <div class="section-label">01 · Project Overview</div>
+    <div class="section-body">
+      <p>
+        Successful FIRST Robotics Competition seasons depend on disciplined scheduling across mechanical design, electrical integration, software development, and drive practice. Without clear hardware handoff deadlines, late mechanical builds often compress testing time before competition.
+      </p>
+      <p>
+        This document defines the complete 2027 season framework (December 1, 2026 – May 1, 2027) across ten major development stages—starting with December preseason preparation and technical library setup, progressing through rapid Alpha Bot prototyping (January 16) and finalized Beta Bot construction (February 13), and mapping dedicated improvement cycles between Week 1, Week 5, the South Carolina State Championship, and the FIRST Championship.
+      </p>
+
+      <div class="btn-group">
+        <a href="#full-document" class="btn btn-primary">Read Full Season Plan ↓</a>
+        <a href="index.html#projects" class="btn btn-secondary">← Back to Portfolio</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. MY CONTRIBUTIONS -->
+  <section id="contributions">
+    <div class="section-label">02 · My Contributions</div>
+    <div class="contrib-grid">
+      <div class="contrib-card">
+        <div class="contrib-title">Iterative Prototyping Architecture</div>
+        <div class="contrib-desc">
+          Structured a two-robot development pipeline separating a rapid, reused-component Alpha Bot (deadline Jan 16) from the finalized mechanical and electrical Beta Bot (deadline Feb 13) so Controls can begin software and autonomous work early.
+        </div>
+      </div>
+
+      <div class="contrib-card">
+        <div class="contrib-title">Meeting-by-Meeting Execution Plan</div>
+        <div class="contrib-desc">
+          Mapped specific tasks across every Tuesday, Thursday, Friday, and Saturday work session from Preseason through Worlds preparation, aligning CAD, fabrication, electrical routing, marketing, and scouting milestones.
+        </div>
+      </div>
+
+      <div class="contrib-card">
+        <div class="contrib-title">Competition &amp; Redevelopment Cycles</div>
+        <div class="contrib-desc">
+          Defined structured evaluation criteria before, during, and after Week 1 (Mar 4–6) and Week 5 (Apr 1–3) District events, dedicating a three-week post-Week 1 redevelopment window (Mar 9–27) for mechanism speed, precision, and reliability upgrades.
+        </div>
+      </div>
+
+      <div class="contrib-card">
+        <div class="contrib-title">Technical Knowledge &amp; Handoff Standards</div>
+        <div class="contrib-desc">
+          Established a shared preseason technical reference library (CAD, electrical, programming, and past robot designs) alongside end-of-season documentation protocols to preserve institutional knowledge.
+        </div>
+      </div>
+    </div>
+
+    <div class="attribution-note">
+      <strong>Authorship Note:</strong> All original season strategy, development stages, milestone schedules, and sub-team workflows were developed by me. AI was used solely to assist with document restructuring and formatting, not to originate the plan.
+    </div>
+  </section>
+
+  <!-- 3. PROJECT GOALS -->
+  <section id="goals">
+    <div class="section-label">03 · Project Goals</div>
+    <div class="goals-grid">
+      <div class="goal-card">
+        <div class="goal-badge">Goal 01 · Early Integration</div>
+        <div class="goal-title">Accelerate Controls &amp; Autonomous Readiness</div>
+        <div class="goal-desc">
+          Deliver an operational Alpha Bot within one week of Kickoff (Jan 16) so Programming and Controls can validate hardware configurations and autonomous foundations while Beta Bot CAD is underway.
+        </div>
+      </div>
+
+      <div class="goal-card">
+        <div class="goal-badge">Goal 02 · Disciplined Deadlines</div>
+        <div class="goal-title">Protect Pre-Competition Practice Time</div>
+        <div class="goal-desc">
+          Lock Beta Bot design by January 30 and finish construction by February 13, securing two full weeks (Feb 16–27) for full-cycle driver practice and simultaneous mechanism refinement prior to Week 1.
+        </div>
+      </div>
+
+      <div class="goal-card">
+        <div class="goal-badge">Goal 03 · Iterative Performance</div>
+        <div class="goal-title">Data-Driven Mid-Season Redevelopment</div>
+        <div class="goal-desc">
+          Use match performance logs and failure tracking from Week 1 to drive targeted mechanical, electrical, and autonomous improvements ahead of Week 5 and the South Carolina State Championship.
+        </div>
+      </div>
+
+      <div class="goal-card">
+        <div class="goal-badge">Goal 04 · Continuity</div>
+        <div class="goal-title">Standardize Documentation &amp; Team Alignment</div>
+        <div class="goal-desc">
+          Maintain a centralized preseason technical library and end-of-season archive of CAD, code, and lessons learned to strengthen long-term team readiness regardless of tournament advancement.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. FULL DOCUMENT PDF VIEWER -->
+  <section id="full-document">
+    <div class="section-label">04 · Full Season Plan Document</div>
+    <div class="section-body">
+      <p>Review the complete FRC 2027 Team Organization and Season Timeline below, or open/download a copy for offline reference.</p>
+    </div>
+
+    <div class="pdf-showcase">
+      <div class="pdf-toolbar">
+        <div class="pdf-doc-info">
+          <span class="pdf-doc-title">FRC 2027: Complete Team Organization and Season Timeline</span>
+          <span class="pdf-doc-meta">December 1, 2026 – May 1, 2027 · PDF Format</span>
+        </div>
+        <div class="pdf-actions">
+          <a href="robotics-season-plan.pdf" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Open PDF ↗</a>
+          <a href="robotics-season-plan.pdf" download="FRC_2027_Season_Timeline.pdf" class="btn btn-primary btn-sm">Download PDF ↓</a>
+        </div>
+      </div>
+
+      <div class="pdf-frame-wrapper">
+        <iframe
+          class="pdf-frame"
+          src="robotics-season-plan.pdf#view=FitH"
+          title="FRC 2027: Complete Team Organization and Season Timeline">
+        </iframe>
+      </div>
+
+      <div class="pdf-mobile-fallback">
+        <span>Viewing on mobile or having trouble loading the embedded viewer?</span>
+        <a href="robotics-season-plan.pdf" target="_blank" rel="noopener">Open Full PDF Directly ↗</a>
+      </div>
+    </div>
+
+    <div class="btn-group">
+      <a href="index.html#projects" class="btn btn-primary">← Back to Main Portfolio</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2026 Adhirit Panda</span>
+    <span>Systems &amp; Hardware Design</span>
+  </footer>
+</div>
+
+</body>
+</html>
